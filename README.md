@@ -1,4 +1,4 @@
-# Neevis v1.11.3
+# Neevis v1.11.4
 
 **Neevis** is a productivity and coordination add-in for **Autodesk Navisworks Manage 2026 and 2027**.
 
@@ -34,7 +34,7 @@ Exports Clash Test definitions to Excel, lets you edit supported settings in a t
 
 **Use it when:** you need to review or update many Clash Tests faster than editing every test manually in Clash Detective.
 
-### Search Set Builder — BETA
+### Search Set Builder
 Creates and maintains Navisworks Search Sets from a dedicated editor and Excel workflow.
 
 You can create folders and Search Sets, edit conditions, use AND / OR / NOT logic, assign model properties and values, import/export through Excel, and update existing Search Sets.
@@ -91,7 +91,7 @@ Analyzer provides:
 
 Analyzer follows the active Workspace scope, including **Group Screen** and **Volume Screen** where applicable.
 
-**Mini Mode:** Compact Analyzer views cycle between Clashes Summary, a five-column Clashes Table filtered by Priority Item, and Priority Items. Summary and table rows support group isolation and contextual clash actions. Mini Mode remembers the most recently selected Priority Item for the same model and Workspace on this computer; a missing or no-longer-priority item returns to the unselected prompt.
+**Mini Mode:** Cycle between Clashes Summary, a five-column Clashes Table filtered by Priority Item, and Priority Items. The Clashes Table displays the current model name, and remembers the most recently selected Priority Item for the same model and Workspace on this computer. Summary and table rows support isolation and contextual clash actions. Mini Mode moves freely; normal Analyzer retains magnetic docking.
 
 **Use it when:** you want to understand clash status, priorities, trends, relationships between disciplines, or review a focused part of the coordination model.
 
@@ -101,11 +101,6 @@ Organizes Saved Viewpoints and supports comments, text markups, Excel reporting 
 It also supports **Operation Viewpoints** for transferring only the viewpoints currently included in an operation while preserving unrelated viewpoints.
 
 **Use it when:** Saved Viewpoints are part of your coordination, review, or reporting workflow.
-
-### Stamper — ALPHA / Coming Soon
-An under-development clash review and stamping workflow.
-
-The tool remains visible for development tracking but is **not available for normal use in the v1.11.3 Public Release**.
 
 ### Reporter — BETA
 Creates configurable clash reports from Navisworks clash data.
@@ -140,11 +135,11 @@ The main tool lets you choose export content from the Selection Tree. Neevis Rig
 **Use it when:** you need to create an IFC from selected/federated Navisworks geometry.
 
 ### Portal
-Connects Neevis in Navisworks with **Reeviz in Revit**.
+Connects Neevis in Navisworks with **Reeviz in Revit**. For this release, the intended companion is Reeviz v0.4.0.
 
 Reeviz can send the active Revit Section Box to Neevis. Neevis identifies the intersecting Navisworks geometry and returns it for temporary transfer into Revit while excluding the originating Revit model.
 
-The Portal supports source visibility controls, source colors, original Navisworks colors, Section Box application, and direct model-session pairing with Reeviz. Pairing is tied to the open Revit/Navisworks models rather than the Portal windows, so either Portal can be closed and reopened without losing the active pair.
+The Portal supports source visibility controls, source colors, original Navisworks colors, Section Box application, and direct model-session pairing with Reeviz. Opening Portal from the Neevis ribbon requests the Blue Portal in a compatible open Revit session. Temporary geometry transfers reuse compatible spatial cache regions; Permanent transfers retain original element identity where available. Point Cloud transfer (BETA in Reeviz) supports selected ReCap sources; scan alignment and derived surfaces require review. Pairing is tied to the open Revit/Navisworks models rather than the Portal windows, so either Portal can be closed and reopened without losing the active pair.
 
 **Use it when:** a Revit user needs surrounding federated Navisworks coordination geometry directly inside the current Revit view.
 
@@ -176,7 +171,7 @@ Volume Screen limits Workspace-aware workflows to a saved 3D **Volume Box**.
 
 You can create, save, rename, recapture, and delete Volume Boxes or switch back to **Whole Model**.
 
-Volume Screen is used by supported workflows including Analyzer, Reporter, Clash Grouper, Clashes Data Transfer, Stamper, and Sync Data.
+Volume Screen is used by supported workflows including Analyzer, Reporter, Clash Grouper, Clashes Data Transfer, and Sync Data.
 
 **Use it when:** you want Neevis to focus on a specific building zone, floor, area, or 3D volume.
 
@@ -239,9 +234,8 @@ Provides common clash-view/capture appearance settings used by supported Neevis 
 
 | Feature | Status |
 | --- | --- |
-| Search Set Builder | BETA |
+| Search Set Builder | No Designation |
 | Volume Screen | BETA |
-| Stamper | ALPHA / Coming Soon |
 | Reporter Images | BETA |
 
 **BETA** features are available for use but are still under wider project validation.
@@ -253,8 +247,9 @@ Provides common clash-view/capture appearance settings used by supported Neevis 
 # Known Issues
 
 - **Portal Switch Back:** Navisworks → Revit Switch Back remains under observation until confirmed stable on representative central models.
+- **Portal Point Cloud:** Scan coordinate registration and derived surface quality can vary with source placement; approximate alignment is not survey verification.
 - **Clashes Data Transfer / Sync Data:** The import/apply path was optimized to skip unchanged native clash fields and batch host edits, but the developer previously reported intermittent long import times; large real-project datasets still require confirmation.
-- **Hotkeys / Switch Select Mode:** v1.11.3 continues to execute the exact parameterized native Select/Select Box ribbon item instead of resolving only by command ID. This release requires Navisworks host confirmation of the reported failure scenario.
+- **Hotkeys / Switch Select Mode:** v1.11.4 continues to execute the exact parameterized native Select/Select Box ribbon item instead of resolving only by command ID. This release requires Navisworks host confirmation of the reported failure scenario.
 
 ---
 
