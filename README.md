@@ -1,4 +1,4 @@
-# Neevis v1.11.4
+# Neevis v1.11.5
 
 **Neevis** is a productivity and coordination add-in for **Autodesk Navisworks Manage 2026 and 2027**.
 
@@ -127,12 +127,14 @@ Exports selected Navisworks geometry to DWG and can transfer it to an opened Aut
 
 > AutoCAD is required for the DWG transfer workflow.
 
-### IFC Export
-Exports Navisworks geometry to **IFC4**.
+### Export
+Exports selected Navisworks mesh geometry to **IFC4 (.ifc), FBX (.fbx), Wavefront OBJ (.obj), or binary STL (.stl)**. IFC is the default.
 
-The main tool lets you choose export content from the Selection Tree. Neevis Right Click Options can also export the current selection directly.
+The main tool lets you choose export content from the Selection Tree and select a format from the drop-down. Neevis Right Click Options can also export the current selection directly using the file-type list in the Save dialog.
 
-**Use it when:** you need to create an IFC from selected/federated Navisworks geometry.
+Exports use transformed world coordinates. IFC uses metres, FBX stores centimetres with unit metadata, OBJ coordinates are in metres, and STL coordinates are in millimetres. OBJ and STL have no standardized embedded unit metadata. The new mesh formats export geometry, not BIM properties, object hierarchy, textures or materials.
+
+**Use it when:** you need selected/federated geometry for model interchange, visualization or mesh workflows.
 
 ### Portal
 Connects Neevis in Navisworks with **Reeviz in Revit**. For this release, the intended companion is Reeviz v0.4.0.
@@ -198,7 +200,7 @@ Deletes selected categories of saved Navisworks model data.
 ### File Manager
 Lists loaded model/cache files with their source information, paths, and update dates.
 
-It supports reviewing, sorting, and managing loaded files, including removal/repath-related workflows.
+It supports reviewing, sorting, and managing loaded files. Right-click one or more selected files to remove or reload them; rename is available for a single file. Multiple-file Reload From uses a folder containing matching cache filenames.
 
 **Use it when:** you need to inspect or manage the files that make up the federated Navisworks model.
 
@@ -221,7 +223,7 @@ Shows Neevis version and product information and provides access to supported se
 ## Right Click Options
 Adds Neevis actions to the Navisworks selection context menu.
 
-Depending on the selected objects and workflow, actions can include clash isolation, review/approval operations, grouping/report access, IFC export, and view reset commands.
+Depending on the selected objects and workflow, actions can include clash isolation, review/approval operations, grouping/report access, geometry export, and view reset commands.
 
 ## Universal Clash Capture Settings
 Provides common clash-view/capture appearance settings used by supported Neevis clash workflows.
@@ -247,9 +249,11 @@ Provides common clash-view/capture appearance settings used by supported Neevis 
 # Known Issues
 
 - **Portal Switch Back:** Navisworks → Revit Switch Back remains under observation until confirmed stable on representative central models.
+- **Portal geometry transfer:** Dense or highly instanced federations can still take significant time to read and transfer; long-running geometry requests and response timeouts remain under observation.
 - **Portal Point Cloud:** Scan coordinate registration and derived surface quality can vary with source placement; approximate alignment is not survey verification.
 - **Clashes Data Transfer / Sync Data:** The import/apply path was optimized to skip unchanged native clash fields and batch host edits, but the developer previously reported intermittent long import times; large real-project datasets still require confirmation.
-- **Hotkeys / Switch Select Mode:** v1.11.4 continues to execute the exact parameterized native Select/Select Box ribbon item instead of resolving only by command ID. This release requires Navisworks host confirmation of the reported failure scenario.
+- **File Manager:** The previously reported premature right-click menu dismissal has received a correction; confirmation in Navisworks is pending.
+- **Hotkeys / Switch Select Mode:** v1.11.5 continues to execute the exact parameterized native Select/Select Box ribbon item instead of resolving only by command ID. This release requires Navisworks host confirmation of the reported failure scenario.
 
 ---
 
