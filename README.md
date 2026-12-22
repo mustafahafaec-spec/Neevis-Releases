@@ -1,5 +1,4 @@
-# Neevis v1.11.5
-
+# Neevis v1.12.0
 **Neevis** is a productivity and coordination add-in for **Autodesk Navisworks Manage 2026 and 2027**.
 
 It is designed to make day-to-day BIM coordination faster by helping you create and maintain clash tests, manage Search Sets, review and report clashes, synchronize coordination data between models, manage viewpoints and model files, and exchange coordination geometry with Reeviz in Revit.
@@ -136,6 +135,19 @@ Exports use transformed world coordinates. IFC uses metres, FBX stores centimetr
 
 **Use it when:** you need selected/federated geometry for model interchange, visualization or mesh workflows.
 
+### NWCreate
+Exports what is visible in the view to a new **NWD** or **NWC**, keeping the original selection tree, names, colors and properties.
+
+It works with or without a section. Without one, everything that is not hidden is exported. With section planes or a Section Box, elements crossing the section can be **cut**, **kept whole** or **left out**.
+
+Two options are available for NWC:
+- **Flatten hierarchy** removes the source-file levels, so the tree starts at the levels or layers, or at the categories when there are none. Groups with the same name from different files are joined.
+- **Explode** writes a separate NWC for each source file into a new folder.
+
+NWC files, and NWD files with cut elements, contain surfaces only: lines, points, text and material textures are not included. An NWD without cutting is published by Navisworks and keeps them. The Section Box must not be rotated.
+
+**Use it when:** you need to share only a part of a federated model, or combine its files into one clean NWC.
+
 ### Portal
 Connects Neevis in Navisworks with **Reeviz in Revit**. For this release, the intended companion is Reeviz v0.4.0.
 
@@ -225,6 +237,8 @@ Adds Neevis actions to the Navisworks selection context menu.
 
 Depending on the selected objects and workflow, actions can include clash isolation, review/approval operations, grouping/report access, geometry export, and view reset commands.
 
+**Isolate Clashes** shows the clashes of the selected objects whose status is included in Universal Clash Capture Settings. While the isolation is active, the view follows Clash Detective: a clash you resolve, review or approve (when that status is not included) is hidden automatically, without moving the camera. Reset View or closing the Clashes Mini Tool Kit ends the isolation.
+
 ## Universal Clash Capture Settings
 Provides common clash-view/capture appearance settings used by supported Neevis clash workflows.
 
@@ -248,12 +262,13 @@ Provides common clash-view/capture appearance settings used by supported Neevis 
 
 # Known Issues
 
+- **NWCreate:** Confirmation on more project models is pending for Flatten hierarchy, Explode, section planes, and the file icons and background of NWD files with cut elements.
 - **Portal Switch Back:** Navisworks → Revit Switch Back remains under observation until confirmed stable on representative central models.
 - **Portal geometry transfer:** Dense or highly instanced federations can still take significant time to read and transfer; long-running geometry requests and response timeouts remain under observation.
 - **Portal Point Cloud:** Scan coordinate registration and derived surface quality can vary with source placement; approximate alignment is not survey verification.
 - **Clashes Data Transfer / Sync Data:** The import/apply path was optimized to skip unchanged native clash fields and batch host edits, but the developer previously reported intermittent long import times; large real-project datasets still require confirmation.
 - **File Manager:** The previously reported premature right-click menu dismissal has received a correction; confirmation in Navisworks is pending.
-- **Hotkeys / Switch Select Mode:** v1.11.5 continues to execute the exact parameterized native Select/Select Box ribbon item instead of resolving only by command ID. This release requires Navisworks host confirmation of the reported failure scenario.
+- **Hotkeys / Switch Select Mode:** Neevis continues to execute the exact parameterized native Select/Select Box ribbon item instead of resolving only by command ID. This release requires Navisworks host confirmation of the reported failure scenario.
 
 ---
 
